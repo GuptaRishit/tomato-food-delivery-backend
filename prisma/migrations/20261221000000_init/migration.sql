@@ -1,7 +1,4 @@
--- Initial PostgreSQL schema migration for Tomato Food Delivery Backend
--- Includes partial unique indexes and CHECK constraints for dispatch consistency.
 
--- CreateEnum
 CREATE TYPE "UserRole" AS ENUM ('CUSTOMER', 'RESTAURANT', 'RIDER', 'ADMIN');
 CREATE TYPE "RiderStatus" AS ENUM ('OFFLINE', 'AVAILABLE', 'BUSY');
 CREATE TYPE "OrderStatus" AS ENUM ('PLACED', 'ACCEPTED', 'READY', 'PICKED_UP', 'DELIVERED', 'CANCELLED');
@@ -10,7 +7,7 @@ CREATE TYPE "OfferStatus" AS ENUM ('PENDING', 'ACCEPTED', 'REJECTED', 'EXPIRED',
 CREATE TYPE "AssignmentStatus" AS ENUM ('ACTIVE', 'COMPLETED', 'CANCELLED');
 CREATE TYPE "WebhookStatus" AS ENUM ('RECEIVED', 'PROCESSED', 'FAILED', 'IGNORED');
 
--- CreateTable: users
+
 CREATE TABLE "users" (
     "id" UUID NOT NULL,
     "email" TEXT NOT NULL,
@@ -25,7 +22,7 @@ CREATE TABLE "users" (
 CREATE UNIQUE INDEX "users_email_key" ON "users"("email");
 CREATE INDEX "users_role_idx" ON "users"("role");
 
--- CreateTable: customers
+
 CREATE TABLE "customers" (
     "id" UUID NOT NULL,
     "user_id" UUID NOT NULL,

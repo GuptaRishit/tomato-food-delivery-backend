@@ -27,3 +27,10 @@ Thumbs.db
 # Prisma generated artifacts if local sqlite ever used
 *.db
 *.db-journal
+
+# Vercel
+.vercel/
+
+# Temporary files
+.tmp/
+temp/
