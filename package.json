@@ -1,6 +1,9 @@
 {
   "name": "tomato-live",
   "version": "1.0.0",
+  "engines": {
+    "node": "22.x"
+  },
   "description": "Tomato food delivery backend with asynchronous Redis/BullMQ dispatch, SSE tracking, HMAC payment webhooks, and grounded AI support",
   "main": "dist/server.js",
   "scripts": {
