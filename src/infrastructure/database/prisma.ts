@@ -15,9 +15,8 @@ export const prisma =
         : ['warn', 'error'],
   });
 
-if (env.NODE_ENV !== 'production') {
-  globalForPrisma.prisma = prisma;
-}
+// Reuse singleton across warm serverless invocations and dev hot reloads
+globalForPrisma.prisma = prisma;
 
 export async function connectDatabase(): Promise<void> {
   await prisma.$connect();

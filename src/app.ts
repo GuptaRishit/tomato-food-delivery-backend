@@ -42,6 +42,16 @@ export function createApp() {
   // Rate limiting for API routes
   app.use('/api', apiRateLimiter);
 
+  // Root info endpoint
+  app.get('/', (_req, res) => {
+    res.status(200).json({
+      service: 'tomato-backend',
+      status: 'ok',
+      docs: '/docs',
+      health: '/health',
+    });
+  });
+
   // Health check
   app.get(
     '/health',

@@ -4,7 +4,7 @@ services:
     container_name: tomato-postgres
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-tomato}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tomato}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tomato123}
       POSTGRES_DB: ${POSTGRES_DB:-tomato_dev}
     ports:
       - "5432:5432"
